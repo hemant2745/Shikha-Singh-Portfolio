@@ -52,7 +52,7 @@ export default function Navbar() {
             href={profile.whatsappUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="btn btn-accent btn-sm nav-cta"
+            className="btn btn-outline-light btn-sm nav-cta"
             aria-label="WhatsApp Shikha Singh"
           >
             <WhatsAppLogo size={18} />

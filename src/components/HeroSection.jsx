@@ -62,7 +62,7 @@ export default function HeroSection({ isMobile, reducedMotion, dpr }) {
               href={profile.whatsappUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="btn btn-accent btn-lg"
+              className="btn btn-outline-light btn-lg"
               aria-label="WhatsApp Me on +91 95995 86354 (opens in a new tab)"
             >
               <WhatsAppLogo size={20} />

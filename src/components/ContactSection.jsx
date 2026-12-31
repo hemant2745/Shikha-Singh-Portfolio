@@ -37,7 +37,7 @@ export default function ContactSection({ isMobile, reducedMotion }) {
                   href={profile.whatsappUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="btn btn-accent btn-sm"
+                  className="btn btn-outline-navy btn-sm"
                   aria-label={`Chat on WhatsApp at ${profile.whatsappNumber} (opens in a new tab)`}
                 >
                   <WhatsAppLogo size={16} />
@@ -59,7 +59,7 @@ export default function ContactSection({ isMobile, reducedMotion }) {
                   href={profile.linkedinUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="btn btn-navy btn-sm"
+                  className="btn btn-outline-navy btn-sm"
                   aria-label="Open Shikha Singh's LinkedIn profile in a new tab"
                 >
                   <LinkedInLogo size={16} />

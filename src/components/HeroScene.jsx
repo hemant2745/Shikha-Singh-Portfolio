@@ -12,24 +12,24 @@ function OrbitalGlassCore({ isMobile, reducedMotion }) {
   const ringARef = useRef(null);
   const ringBRef = useRef(null);
 
-  // Subtle pointer parallax + continuous slow rotation
+  // Subtle pointer parallax + calm, slow rotation
   useFrame((state, delta) => {
     if (reducedMotion || !groupRef.current) return;
     const step = Math.min(delta, 0.05);
-    groupRef.current.rotation.y += step * 0.28;
+    groupRef.current.rotation.y += step * 0.06;
 
     if (!isMobile) {
-      const targetX = state.pointer.y * 0.18;
-      const targetZ = -state.pointer.x * 0.18;
-      groupRef.current.rotation.x = THREE.MathUtils.lerp(groupRef.current.rotation.x, targetX, 0.05);
-      groupRef.current.rotation.z = THREE.MathUtils.lerp(groupRef.current.rotation.z, targetZ, 0.05);
+      const targetX = state.pointer.y * 0.12;
+      const targetZ = -state.pointer.x * 0.12;
+      groupRef.current.rotation.x = THREE.MathUtils.lerp(groupRef.current.rotation.x, targetX, 0.03);
+      groupRef.current.rotation.z = THREE.MathUtils.lerp(groupRef.current.rotation.z, targetZ, 0.03);
     }
 
     if (ringARef.current) {
-      ringARef.current.rotation.z += step * 0.35;
+      ringARef.current.rotation.z += step * 0.07;
     }
     if (ringBRef.current) {
-      ringBRef.current.rotation.x -= step * 0.25;
+      ringBRef.current.rotation.x -= step * 0.05;
     }
   });
 
@@ -37,9 +37,9 @@ function OrbitalGlassCore({ isMobile, reducedMotion }) {
 
   return (
     <Float
-      speed={reducedMotion ? 0 : isMobile ? 1.1 : 1.6}
-      rotationIntensity={reducedMotion ? 0 : 0.25}
-      floatIntensity={reducedMotion ? 0 : 0.55}
+      speed={reducedMotion ? 0 : isMobile ? 0.45 : 0.55}
+      rotationIntensity={reducedMotion ? 0 : 0.08}
+      floatIntensity={reducedMotion ? 0 : 0.22}
     >
       <group ref={groupRef} position={[0, 0, 0]}>
         {/* Outer translucent glass orb */}
@@ -90,15 +90,15 @@ function OrbitalGlassCore({ isMobile, reducedMotion }) {
           <meshStandardMaterial color="#93C5FD" metalness={0.65} roughness={0.28} />
         </Torus>
 
-        {/* Ambient floating sparkles (kept low on mobile for battery & Lighthouse) */}
+        {/* Gentle ambient sparkles (kept slow and minimal) */}
         {!reducedMotion && (
           <Sparkles
-            count={isMobile ? 18 : 48}
+            count={isMobile ? 10 : 22}
             scale={5.4}
-            size={isMobile ? 2.2 : 2.8}
-            speed={0.35}
+            size={isMobile ? 1.8 : 2.1}
+            speed={0.04}
             color="#FCD34D"
-            opacity={0.75}
+            opacity={0.45}
           />
         )}
       </group>

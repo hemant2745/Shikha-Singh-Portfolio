@@ -23,7 +23,7 @@ function UniversityLogoOrCard({ uni }) {
         </div>
       )}
 
-      <div className="uni-logo-stage">
+      <div className={`uni-logo-stage ${uni.logoDarkBg ? 'uni-logo-stage--dark' : ''}`}>
         {hasLogo ? (
           <img
             src={uni.logoPath}
@@ -80,9 +80,13 @@ export default function UniversitiesSection({ isMobile, reducedMotion }) {
   const goPrev = () => setActiveIndex((prev) => (prev - 1 + total) % total);
   const goNext = () => setActiveIndex((prev) => (prev + 1) % total);
 
-  // Reduced 3D depth radius on mobile for crisp fit inside narrow viewports
-  const radius = isMobile ? 165 : 285;
+  // Scale 3D ring radius dynamically from university count so cards never overlap
+  const cardWidth = isMobile ? 250 : 295;
   const angleStep = 360 / total;
+  const radius = Math.max(
+    isMobile ? 200 : 280,
+    Math.round(cardWidth / 2 / Math.tan(Math.PI / total)) + (isMobile ? 22 : 34)
+  );
 
   return (
     <section
@@ -119,10 +123,13 @@ export default function UniversitiesSection({ isMobile, reducedMotion }) {
                 {universities.map((uni, idx) => {
                   const angle = idx * angleStep;
                   const isActive = idx === activeIndex;
+                  const rawDist = Math.abs(idx - activeIndex);
+                  const ringDist = Math.min(rawDist, total - rawDist);
+                  const isNeighbor = ringDist === 1;
                   return (
                     <article
                       key={uni.id}
-                      className={`carousel-3d-card ${isActive ? 'is-active' : ''}`}
+                      className={`carousel-3d-card ${isActive ? 'is-active' : isNeighbor ? 'is-neighbor' : 'is-distant'}`}
                       style={{
                         transform: `rotateY(${angle}deg) translateZ(${radius}px)`,
                       }}
